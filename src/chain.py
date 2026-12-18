@@ -46,4 +46,7 @@ def answer_question(question: str) -> QueryResponse:
             sources.append(
                 SourceRef(doc_id=c.doc_id, file_name=c.file_name, snippet=c.content)
             )
+    if answer.strip().casefold().startswith(REFUSAL.casefold()):
+        REFUSAL_COUNTER.inc()
+        return QueryResponse(answer=answer, sources=[], sufficient_evidence=False)
     return QueryResponse(answer=answer, sources=sources, sufficient_evidence=True)
