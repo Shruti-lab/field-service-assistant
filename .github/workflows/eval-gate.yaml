@@ -6,6 +6,10 @@ on:
     paths:
       - "evals/**"
       - "docs/**"
+      - "src/**"
+      - "prompts/**"
+      - "requirements.txt"
+      - ".github/workflows/eval-gate.yaml"
   pull_request:
     branches: [main]
     paths:
