@@ -8,6 +8,13 @@ on:
       - "docs/**"
   pull_request:
     branches: [main]
+    paths:
+      - "evals/**"
+      - "docs/**"
+      - "src/**"
+      - "prompts/**"
+      - "requirements.txt"
+      - ".github/workflows/eval-gate.yaml"
 
 
 jobs:
