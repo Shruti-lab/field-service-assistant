@@ -57,6 +57,8 @@ Understand the technology stack and how observability is implemented.
 ## Check the project architecture, its components, and their interactions
 I used Archify and Claude Code to generate the architecture and flow diagram. After cloning the project, open **.archify/architecture-ai-support-assistant-20261206/ai-support-architecture.html**.
 
+[![Architecture (Using Archify)](application-screencasts/field-service-assistant-rag-architecture.svg)](application-screencasts/field-service-assistant-rag-architecture.svg)
+
 Or run the following command in linux in this directory to open the html file:
 ```bash
 xdg-open .archify/architecture-ai-support-assistant-20261206/ai-support-architecture.html
