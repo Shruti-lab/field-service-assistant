@@ -71,7 +71,7 @@ xdg-open .archify/architecture-ai-support-assistant-20261206/ai-support-architec
 | --- | --- |
 | [![Grafana dashboard 1](application-screencasts/Grafana-dashboard-1.png)](application-screencasts/Grafana-dashboard-1.png) | [![Grafana dashboard 2](application-screencasts/Grafana-dashboard-2.png)](application-screencasts/Grafana-dashboard-2.png) |
 
-## Milestone 1
+## RAG Workflow
 
 The first working slice will:
 
@@ -82,8 +82,7 @@ The first working slice will:
 5. Return an explicit insufficient-evidence response when no relevant context
    is found.
 
-The implementation will follow the standard RAG flow: document loading,
-chunking, embedding or indexing, retrieval, and grounded answer generation.
+The implementation will follow the standard RAG flow: document loading, chunking, embedding or indexing, retrieval, and grounded answer generation.
 
 ## Repository Layout
 
