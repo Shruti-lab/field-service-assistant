@@ -155,6 +155,39 @@ uvicorn src.main:app --reload
 - List documents: `GET /assistant/v1/docs`
 - View one document: `GET /assistant/v1/doc/<doc_id>`
 
+Production only (`ENVIRONMENT=production`):
+
+- Upload a document (`.pdf`, `.md`, `.txt`): `POST /assistant/v1/doc`
+  (multipart field `file`). Returns `202` with status `uploaded`; poll
+  `GET /assistant/v1/doc/<doc_id>` until it is `ready` or `failed`.
+- Blob-created webhook for Event Grid: `POST /events/blob`.
+- Telegram bot webhook: `POST /telegram/webhook`. Users send a PDF, `.md` or
+  `.txt` file to the bot, get a message when it is ready, then ask questions.
+  Commands: `/docs`, `/help`. It is webhook only (no polling) and turns on when
+  `TELEGRAM_BOT_TOKEN` is set. Setup: `AZURE_STEPS.md`, section 9b.
+
+In production every request needs the headers `X-Access-Code` (the chat bot's
+shared secret) and `X-User-Id` (for example `tg-123456789`). Each user only
+sees and searches their own documents; nothing is shared between users. Limits
+(all configurable, see `.env.example`): 5 MB per file, 200 PDF pages, 60
+requests per minute and 10 uploads per hour per user, answered with `429` and
+a `Retry-After` header. Scanned PDFs without text and password-protected PDFs
+are rejected with a clear message.
+
+In dev none of this applies: the app indexes `docs/` at startup, there are no
+users, no access code and no limits.
+
+## Unit tests
+
+```bash
+python -m pytest tests/ -q     # no network, no LLM, no Azure
+```
+
+The tests cover upload validation, PDF parsing, the size cap, rate limits, the
+access code, event-driven indexing without duplicates, and that one user can
+never list, read or get answers from another user's documents. They also check
+that dev behaves as before.
+
 ## Assistant Behavior
 
 - Answer only from the troubleshooting documents in `docs/`.
